@@ -15,9 +15,11 @@ namespace Arise.Domain.Entities
 
         public string? MaternalLastName { get; set; }
 
-        public DateTime HireDate { get; set; }
+        public DateOnly HireDate { get; set; }
+        
+        public DateOnly? TerminationDate { get; set; }
 
-        public DateTime BirthDate { get; set; }
+        public DateOnly BirthDate { get; set; }
 
         public string? Photo { get; set; }
 
@@ -37,9 +39,13 @@ namespace Arise.Domain.Entities
 
         public EmployeeStatus Status { get; set; } = null!;
 
-        public Guid? DepartmentId { get; set; }
+        public Guid? PositionId { get; set; }
+        
+        public Position Position { get; set; } = null!;
 
-        public Department Department { get; set; } = null!;
+        public Guid CountryId { get; set; }
+        
+        public Country Country { get; set; } = null!;
     }
 
     public enum Gender

@@ -22,6 +22,42 @@ namespace Arise.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Arise.Domain.Entities.Area", b =>
+                {
+                    b.Property<Guid>("AreaId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("DepartmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("AreaId");
+
+                    b.HasIndex("DepartmentId");
+
+                    b.ToTable("Areas", "emp");
+                });
+
             modelBuilder.Entity("Arise.Domain.Entities.Country", b =>
                 {
                     b.Property<Guid>("CountryId")
@@ -94,21 +130,21 @@ namespace Arise.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime>("BirthDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("BirthDate")
+                        .HasColumnType("date");
 
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("CountryId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<Guid?>("DepartmentId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Dni")
                         .IsRequired()
@@ -121,8 +157,8 @@ namespace Arise.Infrastructure.Migrations
                     b.Property<int>("Gender")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("HireDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("HireDate")
+                        .HasColumnType("date");
 
                     b.Property<string>("MaternalLastName")
                         .HasColumnType("nvarchar(max)");
@@ -140,8 +176,14 @@ namespace Arise.Infrastructure.Migrations
                     b.Property<string>("Photo")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid?>("PositionId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("StatusId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("TerminationDate")
+                        .HasColumnType("date");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -151,7 +193,9 @@ namespace Arise.Infrastructure.Migrations
 
                     b.HasKey("EmployeeId");
 
-                    b.HasIndex("DepartmentId");
+                    b.HasIndex("CountryId");
+
+                    b.HasIndex("PositionId");
 
                     b.HasIndex("StatusId");
 
@@ -293,6 +337,42 @@ namespace Arise.Infrastructure.Migrations
                     b.ToTable("menuItemRoles", "mnu");
                 });
 
+            modelBuilder.Entity("Arise.Domain.Entities.Position", b =>
+                {
+                    b.Property<Guid>("PositionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AreaId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("PositionId");
+
+                    b.HasIndex("AreaId");
+
+                    b.ToTable("Positions", "emp");
+                });
+
             modelBuilder.Entity("Arise.Domain.Entities.Role", b =>
                 {
                     b.Property<Guid>("RoleId")
@@ -370,11 +450,28 @@ namespace Arise.Infrastructure.Migrations
                     b.ToTable("userRoles", "usr");
                 });
 
-            modelBuilder.Entity("Arise.Domain.Entities.Employee", b =>
+            modelBuilder.Entity("Arise.Domain.Entities.Area", b =>
                 {
                     b.HasOne("Arise.Domain.Entities.Department", "Department")
                         .WithMany()
-                        .HasForeignKey("DepartmentId");
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Department");
+                });
+
+            modelBuilder.Entity("Arise.Domain.Entities.Employee", b =>
+                {
+                    b.HasOne("Arise.Domain.Entities.Country", "Country")
+                        .WithMany()
+                        .HasForeignKey("CountryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Arise.Domain.Entities.Position", "Position")
+                        .WithMany()
+                        .HasForeignKey("PositionId");
 
                     b.HasOne("Arise.Domain.Entities.EmployeeStatus", "Status")
                         .WithMany()
@@ -387,7 +484,9 @@ namespace Arise.Infrastructure.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.Navigation("Department");
+                    b.Navigation("Country");
+
+                    b.Navigation("Position");
 
                     b.Navigation("Status");
 
@@ -429,6 +528,17 @@ namespace Arise.Infrastructure.Migrations
                     b.Navigation("MenuItem");
 
                     b.Navigation("Role");
+                });
+
+            modelBuilder.Entity("Arise.Domain.Entities.Position", b =>
+                {
+                    b.HasOne("Arise.Domain.Entities.Area", "Area")
+                        .WithMany()
+                        .HasForeignKey("AreaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Area");
                 });
 
             modelBuilder.Entity("Arise.Domain.Entities.UserRole", b =>
