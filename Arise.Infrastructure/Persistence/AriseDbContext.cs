@@ -17,6 +17,9 @@ namespace Arise.Infrastructure.Persistence
         public DbSet<Country> Countries { get; set; }
         public DbSet<Area> Areas { get; set; }
         public DbSet<Position> Positions { get; set; }
+        public DbSet<Team> Teams { get; set; }
+        public DbSet<TeamMember> TeamMembers { get; set; }
+        public DbSet<TeamLeader> TeamLeaders { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
