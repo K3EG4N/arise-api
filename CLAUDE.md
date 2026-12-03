@@ -17,8 +17,6 @@ dotnet ef database update --project Arise.Infrastructure --startup-project Arise
 
 Configuration (`ConnectionStrings:DefaultConnection`, `Jwt:Key`, `Jwt:Issuer`, `Jwt:Audience`) is read from `Arise.Api/appsettings.Development.json`. CORS allows only `http://localhost:5173` (the frontend).
 
-The root-level `Program.cs` is a leftover from the pre-clean-architecture version (`arise_api.*` namespaces). It belongs to no project and is not compiled. Ignore it; the real entry point is `Arise.Api/Program.cs`.
-
 ## Architecture
 
 The solution uses clean architecture with CQRS through MediatR. Dependencies point inward:
