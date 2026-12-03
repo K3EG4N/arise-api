@@ -2,6 +2,7 @@ using Arise.Application.Interfaces;
 using Arise.Application.Interfaces.Repository;
 using Arise.Infrastructure.Persistence;
 using Arise.Infrastructure.Persistence.Repositories;
+using Arise.Infrastructure.Persistence.UnitOfWork;
 using Arise.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -18,7 +19,7 @@ namespace Arise.Infrastructure
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
-            // services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IPasswordHasher, PasswordHasher>();
             services.AddScoped<ITokenGenerator, JwtTokenGenerator>();
             // services.AddScoped<ICurrentUserService, CurrentUserService>();
