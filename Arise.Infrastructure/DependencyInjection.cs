@@ -26,6 +26,7 @@ namespace Arise.Infrastructure
 
             //CUSTOM REPOSITORY
             services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+            services.AddScoped<IAreaRepository, AreaRepository>();
 
             return services;
         }
