@@ -1,3 +1,4 @@
+using Arise.Api.Extensions;
 using Arise.Application.Features.Employees.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -24,7 +25,7 @@ namespace Arise.Api.Controllers
         {
             var query = new GetEmployeeByUserIdQuery(userId);
             var result = await _mediator.Send(query);
-            return Ok(result);
+            return result.ToActionResult();
         }
     }
 }
