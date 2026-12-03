@@ -1,6 +1,7 @@
 using Arise.Application.Common.Enums;
 using Arise.Application.Common.Results;
 using Arise.Application.Interfaces;
+using Arise.Application.Interfaces.Repository;
 using Arise.Domain.Entities;
 using MediatR;
 

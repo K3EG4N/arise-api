@@ -1,8 +1,8 @@
 using Arise.Application.Interfaces;
+using Arise.Application.Interfaces.Repository;
 using Arise.Infrastructure.Persistence;
 using Arise.Infrastructure.Persistence.Repositories;
 using Arise.Infrastructure.Security;
-using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

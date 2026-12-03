@@ -1,5 +1,5 @@
 using System.Linq.Expressions;
-using Arise.Application.Interfaces;
+using Arise.Application.Interfaces.Repository;
 using Microsoft.EntityFrameworkCore;
 
 namespace Arise.Infrastructure.Persistence.Repositories
@@ -26,7 +26,11 @@ namespace Arise.Infrastructure.Persistence.Repositories
         }
 
         public async Task<IReadOnlyList<T>> GetAllAsync(
-            Expression<Func<T, bool>> predicate, Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null, int? skip = null, int? take = null, params Expression<Func<T, object>>[] includes)
+            Expression<Func<T, bool>> predicate, 
+            Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null, 
+            int? skip = null, 
+            int? take = null, 
+            params Expression<Func<T, object>>[] includes)
         {
             var query = ApplyIncludes(includes).Where(predicate);
 

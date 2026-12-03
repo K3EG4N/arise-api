@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace Arise.Application.Interfaces
+namespace Arise.Application.Interfaces.Repository
 {
     public interface IRepository<T> where T : class
     {
