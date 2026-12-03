@@ -13,7 +13,8 @@ namespace Arise.Infrastructure.Persistence
         public DbSet<Menu> Menus { get; set; }
         public DbSet<MenuItem> MenuItems { get; set; }
         public DbSet<MenuItemRole> MenuItemRoles { get; set; }
-        public DbSet<UserRole> UserRoles { get; set; } 
+        public DbSet<UserRole> UserRoles { get; set; }
+        public DbSet<Country> Countries { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
