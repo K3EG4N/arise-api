@@ -1,5 +1,6 @@
 using Arise.Api.Extensions;
 using Arise.Application.Features.Employees.Queries;
+using Arise.Application.Features.Employees.Queries.PagedEmployees;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,6 +26,13 @@ namespace Arise.Api.Controllers
         {
             var query = new GetEmployeeByUserIdQuery(userId);
             var result = await _mediator.Send(query);
+            return result.ToActionResult();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetEmployees([FromQuery] GetPagedEmployeesQuery request, CancellationToken ct)
+        {
+            var result = await _mediator.Send(request, ct);
             return result.ToActionResult();
         }
     }
