@@ -24,6 +24,9 @@ namespace Arise.Infrastructure
             services.AddScoped<ITokenGenerator, JwtTokenGenerator>();
             // services.AddScoped<ICurrentUserService, CurrentUserService>();
 
+            //CUSTOM REPOSITORY
+            services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+
             return services;
         }
     }

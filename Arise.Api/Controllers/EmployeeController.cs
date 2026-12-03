@@ -1,6 +1,7 @@
 using Arise.Api.Extensions;
 using Arise.Application.Features.Employees.Queries;
 using Arise.Application.Features.Employees.Queries.PagedEmployees;
+using Arise.Application.Features.Employees.Queries.Statistics;
 using Arise.Application.Features.Employees.Queries.ValidateDni;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -42,6 +43,13 @@ namespace Arise.Api.Controllers
         {
             var query = new ValidateEmployeeDniQuery(dni);
             var result = await _mediator.Send(query);
+            return result.ToActionResult();
+        }
+
+        [HttpGet("statistics")]
+        public async Task<IActionResult> GetEmployeesStats([FromQuery] GetEmployeesStatisticsQuery request, CancellationToken ct)
+        {
+            var result = await _mediator.Send(request, ct);
             return result.ToActionResult();
         }
     }
