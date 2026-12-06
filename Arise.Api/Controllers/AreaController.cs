@@ -3,8 +3,6 @@ using Arise.Application.Features.Areas.Command.Create;
 using Arise.Application.Features.Areas.Command.Delete;
 using Arise.Application.Features.Areas.Command.Update;
 using Arise.Application.Features.Areas.Query.PagedAreas;
-using Arise.Application.Features.Employees.Queries;
-using Arise.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
