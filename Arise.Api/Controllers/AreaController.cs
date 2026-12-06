@@ -2,9 +2,8 @@
 using Arise.Application.Features.Areas.Command.Create;
 using Arise.Application.Features.Areas.Command.Delete;
 using Arise.Application.Features.Areas.Command.Update;
+using Arise.Application.Features.Areas.Query.Options;
 using Arise.Application.Features.Areas.Query.PagedAreas;
-using Arise.Application.Features.Employees.Queries;
-using Arise.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,6 +24,13 @@ namespace Arise.Api.Controllers
 
         [HttpGet]
         public async Task<IActionResult> GetAreas([FromQuery] GetPagedAreasQuery request, CancellationToken ct)
+        {
+            var result = await _mediator.Send(request, ct);
+            return result.ToActionResult();
+        }
+
+        [HttpGet("options")]
+        public async Task<IActionResult> GetAreaOptions([FromQuery] GetAreaOptionsQuery request, CancellationToken ct)
         {
             var result = await _mediator.Send(request, ct);
             return result.ToActionResult();
