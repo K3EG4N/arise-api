@@ -1,4 +1,5 @@
-﻿using Arise.Application.Common.Results;
+using Arise.Application.Common.Models;
+using Arise.Application.Common.Results;
 using Arise.Domain.Entities;
 using MediatR;
 
@@ -25,6 +26,6 @@ namespace Arise.Application.Features.Employees.Commands.Create
         public Guid DepartmentId { get; set; }
         public Guid AreaId { get; set; }
         public Guid? SupervisorId { get; set; }
-        public string? Photo { get; set; }
+        public FileUpload? Photo { get; set; }
     }
 }

@@ -1,4 +1,6 @@
-﻿using Arise.Application.Common.Results;
+using Arise.Application.Common.Enums;
+using Arise.Application.Common.Models;
+using Arise.Application.Common.Results;
 using Arise.Application.Interfaces;
 using Arise.Application.Interfaces.Repository;
 using Arise.Domain.Constants;
@@ -19,6 +21,7 @@ namespace Arise.Application.Features.Employees.Commands.Create
         private readonly IUserRepository _userRepository;
         private readonly IRepository<UserRole> _userRoleRepository;
         private readonly IRepository<EmployeeStatus> _employeeStatusRepository;
+        private readonly IFileStorageService _fileStorageService;
         private readonly IUnitOfWork _unitOfWork;
 
         public CreateEmployeeCommandHandler(
@@ -32,6 +35,7 @@ namespace Arise.Application.Features.Employees.Commands.Create
             IUserRepository userRepository,
             IRepository<UserRole> userRoleRepository,
             IRepository<EmployeeStatus> employeeStatusRepository,
+            IFileStorageService fileStorageService,
             IUnitOfWork unitOfWork)
         {
             _employeeRespository = employeeRespository;
@@ -44,11 +48,22 @@ namespace Arise.Application.Features.Employees.Commands.Create
             _userRepository = userRepository;
             _userRoleRepository = userRoleRepository;
             _employeeStatusRepository = employeeStatusRepository;
+            _fileStorageService = fileStorageService;
             _unitOfWork = unitOfWork;
         }
 
         public async Task<Result> Handle(CreateEmployeeCommand request, CancellationToken cancellationToken)
         {
+            if (request.Photo != null)
+            {
+                var photoError = ValidatePhoto(request.Photo);
+
+                if (photoError != null)
+                {
+                    return Result.Failure(photoError, ErrorType.Validation);
+                }
+            }
+
             var birhthDate = request.BirthDate;
 
             if (birhthDate > DateOnly.FromDateTime(DateTime.UtcNow))
@@ -154,6 +169,7 @@ namespace Arise.Application.Features.Employees.Commands.Create
 
             var employee = new Employee
             {
+                EmployeeId = Guid.NewGuid(),
                 FirstName = request.FirstName,
                 MiddleName = request.MiddleName,
                 PaternalLastName = request.PaternalLastName,
@@ -171,11 +187,46 @@ namespace Arise.Application.Features.Employees.Commands.Create
                 StatusId = successStatus.EmployeeStatusId,
             };
 
+            if (request.Photo != null)
+            {
+                employee.Photo = await SavePhotoAsync(request.Photo, employee.EmployeeId, cancellationToken);
+            }
+
             await _employeeRespository.AddAsync(employee);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            try
+            {
+                await _unitOfWork.SaveChangesAsync(cancellationToken);
+            }
+            catch
+            {
+                if (employee.Photo != null)
+                {
+                    await _fileStorageService.DeleteAsync(employee.Photo, CancellationToken.None);
+                }
+
+                throw;
+            }
 
             return Result.Success("Empleado registrado correctamente.");
+        }
+
+        private static string? ValidatePhoto(FileUpload photo)
+        {
+            var PhotoMaxSizeInBytes = 2 * 1024 * 1024;
+
+            if (photo.Length == 0)
+                return "La imagen está vacía.";
+
+            if (photo.Length > PhotoMaxSizeInBytes)
+                return "La imagen no debe superar los 2 MB.";
+
+            return null;
+        }
+
+        private Task<string> SavePhotoAsync(FileUpload photo, Guid employeeId, CancellationToken cancellationToken)
+        {
+            return _fileStorageService.UploadAsync(photo.Content, photo.FileName, photo.ContentType, "employees", employeeId.ToString(), cancellationToken);
         }
     }
 }

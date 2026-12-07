@@ -55,7 +55,7 @@ namespace Arise.Api.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateEmployee([FromBody] CreateEmployeeCommand request, CancellationToken ct)
+        public async Task<IActionResult> CreateEmployee([FromForm] CreateEmployeeCommand request, CancellationToken ct)
         {
             var result = await _mediator.Send(request, ct);
             return result.ToActionResult();
