@@ -1,6 +1,7 @@
-﻿using Arise.Application.Common.Models;
+using Arise.Application.Common.Models;
 using Arise.Application.Common.Results;
 using Arise.Application.Helpers;
+using Arise.Application.Interfaces;
 using Arise.Application.Interfaces.Repository;
 using Arise.Domain.Entities;
 using MediatR;
@@ -11,10 +12,12 @@ namespace Arise.Application.Features.Employees.Queries.PagedEmployees
     public class GetPagedEmployeesQueryHandler : IRequestHandler<GetPagedEmployeesQuery, Result<PagedResult<GetPagedEmployeesResponse>>>
     {
         private readonly IRepository<Employee> _employeeRepository;
+        private readonly IFileStorageService _fileStorageService;
 
-        public GetPagedEmployeesQueryHandler(IRepository<Employee> employeeRepository)
+        public GetPagedEmployeesQueryHandler(IRepository<Employee> employeeRepository, IFileStorageService fileStorageService)
         {
             _employeeRepository = employeeRepository;
+            _fileStorageService = fileStorageService;
         }
 
         public async Task<Result<PagedResult<GetPagedEmployeesResponse>>> Handle(GetPagedEmployeesQuery request, CancellationToken cancellationToken)
@@ -45,7 +48,7 @@ namespace Arise.Application.Features.Employees.Queries.PagedEmployees
                 Name = StringHelper.JoinNonEmpty([e.FirstName, e.MiddleName, e.PaternalLastName, e.MaternalLastName]),
                 Dni = e.Dni,
                 Code = e.Code,
-                Photo = e.Photo,
+                Photo = _fileStorageService.GetUrl(e.Photo),
                 Position = e.Position.Name,
                 Area = e.Position.Area.Name,
                 Department = e.Position.Area.Department.Name,

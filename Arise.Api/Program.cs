@@ -1,3 +1,4 @@
+using Arise.Api.ModelBinding;
 using Arise.Api.Services;
 using Arise.Application;
 using Arise.Application.Interfaces;
@@ -9,7 +10,8 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+    options.ModelBinderProviders.Insert(0, new FileUploadModelBinderProvider()));
 builder.Services.AddOpenApi();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);

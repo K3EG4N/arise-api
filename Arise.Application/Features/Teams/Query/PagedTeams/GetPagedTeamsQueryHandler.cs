@@ -1,6 +1,7 @@
-﻿using Arise.Application.Common.Models;
+using Arise.Application.Common.Models;
 using Arise.Application.Common.Results;
 using Arise.Application.Helpers;
+using Arise.Application.Interfaces;
 using Arise.Application.Interfaces.Repository;
 using MediatR;
 
@@ -9,11 +10,14 @@ namespace Arise.Application.Features.Teams.Query.PagedTeams
     public class GetPagedTeamsQueryHandler : IRequestHandler<GetPagedTeamsQuery, Result<PagedResult<GetPagedTeamsResponse>>>
     {
         private readonly ITeamRepository _teamRepository;
+        private readonly IFileStorageService _fileStorageService;
 
         public GetPagedTeamsQueryHandler(
-            ITeamRepository teamRepository)
+            ITeamRepository teamRepository,
+            IFileStorageService fileStorageService)
         {
             _teamRepository = teamRepository;
+            _fileStorageService = fileStorageService;
         }
 
         public async Task<Result<PagedResult<GetPagedTeamsResponse>>> Handle(GetPagedTeamsQuery request,CancellationToken ct)
@@ -37,7 +41,7 @@ namespace Arise.Application.Features.Teams.Query.PagedTeams
                         {
                             MemberId = member.EmployeeId,
                             Name = member.Name,
-                            Photo = member.Photo
+                            Photo = _fileStorageService.GetUrl(member.Photo)
                         })
                         .ToList()
                 })
