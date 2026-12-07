@@ -275,3 +275,6 @@ __pycache__/
 
 # Volcado de datos local (contiene hashes de contrasenas)
 db/data.sql
+
+# Configuracion local de desarrollo (contiene secretos)
+Arise.Api/appsettings.Development.json
