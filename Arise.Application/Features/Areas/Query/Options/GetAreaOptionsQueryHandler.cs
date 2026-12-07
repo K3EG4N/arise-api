@@ -17,7 +17,9 @@ namespace Arise.Application.Features.Areas.Query.Options
 
         public async Task<Result<List<SelectOptions>>> Handle(GetAreaOptionsQuery request, CancellationToken cancellationToken)
         {
-            var areas = await _areaRepository.GetAllAsync(x => x.DeletedAt == null, orderBy: x => x.OrderBy(x => x.Name));
+            var areas = await _areaRepository.GetAllAsync(
+                x => x.DeletedAt == null && (request.DepartmentId == null || x.DepartmentId == request.DepartmentId),
+                orderBy: x => x.OrderBy(x => x.Name));
 
             return Result<List<SelectOptions>>.Success([.. areas.Select(x => new SelectOptions()
             {

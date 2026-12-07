@@ -4,5 +4,8 @@ using MediatR;
 
 namespace Arise.Application.Features.Areas.Query.Options
 {
-    public class GetAreaOptionsQuery : IRequest<Result<List<SelectOptions>>> { }
+    public class GetAreaOptionsQuery : IRequest<Result<List<SelectOptions>>>
+    {
+        public Guid? DepartmentId { get; set; }
+    }
 }

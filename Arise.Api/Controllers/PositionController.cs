@@ -2,6 +2,7 @@
 using Arise.Application.Features.Positions.Command.Create;
 using Arise.Application.Features.Positions.Command.Delete;
 using Arise.Application.Features.Positions.Command.Update;
+using Arise.Application.Features.Positions.Query.Options;
 using Arise.Application.Features.Positions.Query.PagedPositions;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -25,6 +26,13 @@ namespace Arise.Api.Controllers
         public async Task<IActionResult> GetPagedPositions([FromQuery] GetPagedPositionsQuery query, CancellationToken ct)
         {
             var result = await _mediator.Send(query, ct);
+            return result.ToActionResult();
+        }
+
+        [HttpGet("options")]
+        public async Task<IActionResult> GetPositionOptions([FromQuery] GetPositionOptionsQuery request, CancellationToken ct)
+        {
+            var result = await _mediator.Send(request, ct);
             return result.ToActionResult();
         }
 
