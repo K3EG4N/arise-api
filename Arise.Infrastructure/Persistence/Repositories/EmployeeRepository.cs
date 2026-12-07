@@ -14,6 +14,24 @@ namespace Arise.Infrastructure.Persistence.Repositories
             _context = context;
         }
 
+        public async Task<string> GenerateNextCodeAsync(CancellationToken ct = default)
+        {
+            const string prefix = "EMP";
+
+            var lastCode = await _context.Employees
+                .Where(e => e.Code.StartsWith(prefix))
+                .OrderByDescending(e => e.Code.Length)
+                .ThenByDescending(e => e.Code)
+                .Select(e => e.Code)
+                .FirstOrDefaultAsync(ct);
+
+            var nextNumber = lastCode is not null && int.TryParse(lastCode[prefix.Length..], out var last)
+                ? last + 1
+                : 1;
+
+            return $"{prefix}{nextNumber:D3}";
+        }
+
         public async Task<EmployeeStatisticsDTO> GetStatisticsAsync()
         {
             var connection = _context.Database.GetDbConnection();

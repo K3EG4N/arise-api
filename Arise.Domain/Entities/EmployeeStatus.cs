@@ -10,10 +10,4 @@ namespace Arise.Domain.Entities
 
         public string Color { get; set; } = string.Empty;
     }
-
-    public static class EMPLOYEE_STATUS_CODE
-    {
-        public const string ACTIVE = "01",
-                            INACTIVE = "02";
-    }
 }
