@@ -4,6 +4,7 @@ using Arise.Infrastructure.Persistence;
 using Arise.Infrastructure.Persistence.Repositories;
 using Arise.Infrastructure.Persistence.UnitOfWork;
 using Arise.Infrastructure.Security;
+using Arise.Infrastructure.Storage;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -31,6 +32,10 @@ namespace Arise.Infrastructure
             services.AddScoped<IPositionRepository, PositionRepository>();
             services.AddScoped<ITeamRepository, TeamRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
+
+            //STORAGE
+            services.AddSingleton<BlobContainerProvider>();
+            services.AddScoped<IFileStorageService, AzureBlobStorageService>();
 
             return services;
         }
