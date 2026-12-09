@@ -4,6 +4,7 @@ using Arise.Application.Helpers;
 using Arise.Application.Interfaces;
 using Arise.Application.Interfaces.Repository;
 using MediatR;
+using System.Text.Json;
 
 namespace Arise.Application.Features.Teams.Query.PagedTeams
 {

@@ -11,6 +11,10 @@ namespace Arise.Infrastructure.Persistence.Configuration
         {
             builder.ToTable("employeeStatuses", schema: "emp");
 
+            builder.Property(s => s.Code).HasMaxLength(10);
+            builder.Property(s => s.Name).HasMaxLength(50);
+            builder.Property(s => s.Color).HasMaxLength(20);
+
             builder.HasData(
                 new EmployeeStatus
                 {

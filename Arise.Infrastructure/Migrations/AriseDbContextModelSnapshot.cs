@@ -135,7 +135,8 @@ namespace Arise.Infrastructure.Migrations
 
                     b.Property<string>("Code")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<Guid>("CountryId")
                         .HasColumnType("uniqueidentifier");
@@ -148,11 +149,13 @@ namespace Arise.Infrastructure.Migrations
 
                     b.Property<string>("Dni")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("FirstName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("Gender")
                         .HasColumnType("int");
@@ -161,20 +164,25 @@ namespace Arise.Infrastructure.Migrations
                         .HasColumnType("date");
 
                     b.Property<string>("MaternalLastName")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("MiddleName")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("PaternalLastName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Phone")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("Photo")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<Guid?>("PositionId")
                         .HasColumnType("uniqueidentifier");
@@ -192,6 +200,8 @@ namespace Arise.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("EmployeeId");
+
+                    b.HasIndex("BirthDate");
 
                     b.HasIndex("CountryId");
 
@@ -212,15 +222,18 @@ namespace Arise.Infrastructure.Migrations
 
                     b.Property<string>("Code")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<string>("Color")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("EmployeeStatusId");
 
@@ -402,6 +415,29 @@ namespace Arise.Infrastructure.Migrations
                     b.HasKey("RoleId");
 
                     b.ToTable("roles", "usr");
+
+                    b.HasData(
+                        new
+                        {
+                            RoleId = new Guid("8d205bca-dbf2-4f86-ba5e-1d1e1ab718a5"),
+                            Code = "ADMIN",
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Admin"
+                        },
+                        new
+                        {
+                            RoleId = new Guid("3344ef77-ba02-442e-8f3d-b61d8c8024b6"),
+                            Code = "USUARIO",
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Usuario"
+                        },
+                        new
+                        {
+                            RoleId = new Guid("200c0177-83f7-4488-afae-dc1950c63cfd"),
+                            Code = "SUPERVISOR",
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Supervisor"
+                        });
                 });
 
             modelBuilder.Entity("Arise.Domain.Entities.Team", b =>
