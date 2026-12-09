@@ -2,6 +2,7 @@
 using Arise.Application.Common.Results;
 using Arise.Application.Interfaces;
 using Arise.Application.Interfaces.Repository;
+using Arise.Application.Resources;
 using Arise.Domain.Entities;
 using MediatR;
 
@@ -30,14 +31,14 @@ namespace Arise.Application.Features.Areas.Command.Update
 
             if (area == null)
             {
-                return Result.Failure("No existe el área especificada.", ErrorType.NotFound);
+                return Result.Failure(Messages.Area_NotFound, ErrorType.NotFound);
             }
 
             var department = await _departmentRepository.AnyAsync(x => x.DepartmentId == request.DepartmentId);
 
             if (!department)
             {
-                return Result.Failure("No existe el departamento especificado.", ErrorType.NotFound);
+                return Result.Failure(Messages.Department_NotFound, ErrorType.NotFound);
             }
 
             area.DepartmentId = request.DepartmentId;
@@ -49,7 +50,7 @@ namespace Arise.Application.Features.Areas.Command.Update
 
             await _unitOfWork.SaveChangesAsync();
 
-            return Result.Success("Área actualizada correctamente.");
+            return Result.Success(Messages.Area_Updated);
         }
     }
 }

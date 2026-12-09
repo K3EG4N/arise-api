@@ -2,6 +2,7 @@
 using Arise.Application.Common.Results;
 using Arise.Application.Interfaces;
 using Arise.Application.Interfaces.Repository;
+using Arise.Application.Resources;
 using Arise.Domain.Entities;
 using MediatR;
 
@@ -27,7 +28,7 @@ namespace Arise.Application.Features.Areas.Command.Delete
 
             if (area == null)
             {
-                return Result.Failure("No se encontro el área especificada.", ErrorType.NotFound);
+                return Result.Failure(Messages.Area_NotFound, ErrorType.NotFound);
             }
 
             area.UpdatedAt = DateTime.UtcNow;
@@ -37,7 +38,7 @@ namespace Arise.Application.Features.Areas.Command.Delete
 
             await _unitOfWork.SaveChangesAsync(ct);
 
-            return Result.Success("Area eliminada correctamente.");
+            return Result.Success(Messages.Area_Deleted);
         }
     }
 }
