@@ -9,5 +9,6 @@ namespace Arise.Application.Features.Positions.Command.Update
         public string Name { get; set; } = null!;
         public Guid AreaId { get; set; }
         public string? Description { get; set; }
+        public bool IsLeadership { get; set; }
     }
 }

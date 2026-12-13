@@ -54,6 +54,7 @@ namespace Arise.Application.Features.Positions.Command.Update
             position.AreaId = request.AreaId;
             position.Name = request.Name;
             position.Description = request.Description;
+            position.IsLeadership = request.IsLeadership;
             position.UpdatedAt = DateTime.UtcNow;
 
             await _positionRepository.UpdateAsync(position);
