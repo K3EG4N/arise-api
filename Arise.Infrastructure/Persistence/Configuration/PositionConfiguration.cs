@@ -12,6 +12,9 @@ namespace Arise.Infrastructure.Persistence.Configuration
 
             builder.HasKey(x => x.PositionId);
 
+            builder.Property(x => x.IsLeadership)
+                .HasDefaultValue(false);
+
             builder.HasOne(x => x.Area)
                .WithMany()
                .HasForeignKey(x => x.AreaId)
