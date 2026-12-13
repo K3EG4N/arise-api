@@ -10,10 +10,14 @@ namespace Arise.Application.Features.Positions.Query.PagedPositions
     public class GetPagedPositionsQueryHandler : IRequestHandler<GetPagedPositionsQuery, Result<PagedResult<GetPagedPositionsResponse>>>
     {
         private readonly IRepository<Position> _positionRepository;
+        private readonly IRepository<TeamLeader> _teamLeaderRepository;
 
-        public GetPagedPositionsQueryHandler(IRepository<Position> positionRepository)
+        public GetPagedPositionsQueryHandler(
+            IRepository<Position> positionRepository,
+            IRepository<TeamLeader> teamLeaderRepository)
         {
             _positionRepository = positionRepository;
+            _teamLeaderRepository = teamLeaderRepository;
         }
 
         public async Task<Result<PagedResult<GetPagedPositionsResponse>>> Handle(GetPagedPositionsQuery request, CancellationToken cancellationToken)
@@ -31,6 +35,22 @@ namespace Arise.Application.Features.Positions.Query.PagedPositions
 
             var total = await _positionRepository.CountAsync(predicate);
 
+            var today = DateOnly.FromDateTime(DateTime.Today);
+            var positionIds = positions.Select(x => x.PositionId).ToList();
+
+            var leaders = await _teamLeaderRepository.GetAllAsync(
+                l => l.DeletedAt == null &&
+                    l.ValidFrom <= today &&
+                    (l.ValidTo == null || l.ValidTo >= today) &&
+                    l.Employee.PositionId != null &&
+                    positionIds.Contains(l.Employee.PositionId.Value),
+                includes: l => l.Employee
+            );
+
+            var activeLeaders = leaders
+                .GroupBy(l => l.Employee.PositionId!.Value)
+                .ToDictionary(g => g.Key, g => g.Select(l => l.EmployeeId).Distinct().Count());
+
             var items = positions.Select(x => new GetPagedPositionsResponse()
             {
                 PositionId = x.PositionId,
@@ -38,7 +58,9 @@ namespace Arise.Application.Features.Positions.Query.PagedPositions
                 Code = x.Code,
                 Description = x.Description,
                 AreaId = x.AreaId,
-                Area = x.Area.Name
+                Area = x.Area.Name,
+                IsLeadership = x.IsLeadership,
+                ActiveLeadersCount = activeLeaders.GetValueOrDefault(x.PositionId)
             }).ToList();
 
             return Result<PagedResult<GetPagedPositionsResponse>>.Success(PagedResult<GetPagedPositionsResponse>.FromSkipTake(
