@@ -6,9 +6,8 @@
         public string Name { get; set; } = null!;
         public Guid TeamLeaderId { get; set; }
         public string LeaderName { get; set; } = null!;
-        public string ValidFrom { get; set; } = null!;
-        public string ValidTo { get; set; } = null!;
         public List<TeamMembersDTO> Members { get; set; } = [];
+        public int CountMembers { get; set; }
     }
 
     public class TeamMembersDTO

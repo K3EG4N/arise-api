@@ -11,7 +11,6 @@ namespace Arise.Application.Features.Employees.Commands.Create
 {
     public class CreateEmployeeCommandHandler : IRequestHandler<CreateEmployeeCommand, Result>
     {
-        private readonly IRepository<Employee> _employeeRespository;
         private readonly IEmployeeRepository _employeeRepository;
         private readonly IRepository<Position> _positionRepository;
         private readonly IRepository<Country> _countryRepository;
@@ -22,10 +21,10 @@ namespace Arise.Application.Features.Employees.Commands.Create
         private readonly IRepository<UserRole> _userRoleRepository;
         private readonly IRepository<EmployeeStatus> _employeeStatusRepository;
         private readonly IFileStorageService _fileStorageService;
+        private readonly IPasswordHasher _passwordHasher;
         private readonly IUnitOfWork _unitOfWork;
 
         public CreateEmployeeCommandHandler(
-            IRepository<Employee> employeeRespository,
             IEmployeeRepository employeeRepository,
             IRepository<Position> positionRepository,
             IRepository<Country> countryRepository,
@@ -36,9 +35,9 @@ namespace Arise.Application.Features.Employees.Commands.Create
             IRepository<UserRole> userRoleRepository,
             IRepository<EmployeeStatus> employeeStatusRepository,
             IFileStorageService fileStorageService,
+            IPasswordHasher passwordHasher,
             IUnitOfWork unitOfWork)
         {
-            _employeeRespository = employeeRespository;
             _employeeRepository = employeeRepository;
             _positionRepository = positionRepository;
             _countryRepository = countryRepository;
@@ -49,6 +48,7 @@ namespace Arise.Application.Features.Employees.Commands.Create
             _userRoleRepository = userRoleRepository;
             _employeeStatusRepository = employeeStatusRepository;
             _fileStorageService = fileStorageService;
+            _passwordHasher = passwordHasher;
             _unitOfWork = unitOfWork;
         }
 
@@ -76,37 +76,37 @@ namespace Arise.Application.Features.Employees.Commands.Create
                 return Result.Failure("El empleado debe ser mayor de edad.");
             }
 
-            var existDepartment = await _departmentRepository.AnyAsync(d => d.DepartmentId == request.DepartmentId);
+            var existDepartment = await _departmentRepository.AnyAsync(d => d.DepartmentId == request.DepartmentId && d.DeletedAt == null);
 
             if (!existDepartment)
             {
                 return Result.Failure("El departamento no existe.");
             }
 
-            var existArea = await _areaRepository.AnyAsync(a => a.AreaId == request.AreaId);
+            var existArea = await _areaRepository.AnyAsync(a => a.AreaId == request.AreaId && a.DeletedAt == null);
 
             if (!existArea)
             {
                 return Result.Failure("El área no existe.");
             }
 
-            var existPosition = await _positionRepository.AnyAsync(p => p.PositionId == request.PositionId);
+            var existPosition = await _positionRepository.AnyAsync(p => p.PositionId == request.PositionId && p.DeletedAt == null);
 
             if (!existPosition)
             {
                 return Result.Failure("El puesto no existe.");
             }
 
-            var existCountry = await _countryRepository.AnyAsync(c => c.CountryId == request.CountryId);
+            var existCountry = await _countryRepository.AnyAsync(c => c.CountryId == request.CountryId && c.DeletedAt == null);
 
             if (!existCountry)
             {
                 return Result.Failure("El país no existe.");
             }
 
-            var existPhone = await _employeeRespository.AnyAsync(e => e.Phone == request.Phone);
+            var existPhone = await _employeeRepository.AnyAsync(e => e.Phone == request.Phone);
 
-            if (existPhone)
+            if (existPhone && request.Phone != null)
             {
                 return Result.Failure("El número de teléfono ya está en uso.");
             }
@@ -153,7 +153,7 @@ namespace Arise.Application.Features.Employees.Commands.Create
             var user = new User
             {
                 Email = request.Email,
-                Password = request.Password,
+                Password = _passwordHasher.Hash(request.Password),
                 Username = await _userRepository.GenerateUsernameAsync(request.FirstName, request.PaternalLastName, cancellationToken)
             };
 
@@ -192,7 +192,7 @@ namespace Arise.Application.Features.Employees.Commands.Create
                 employee.Photo = await SavePhotoAsync(request.Photo, employee.EmployeeId, cancellationToken);
             }
 
-            await _employeeRespository.AddAsync(employee);
+            await _employeeRepository.AddAsync(employee);
 
             try
             {

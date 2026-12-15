@@ -50,6 +50,7 @@ namespace Arise.Application.Features.Positions.Command.Create
                 Description = request.Description,
                 Code = newCode,
                 AreaId = request.AreaId,
+                IsLeadership = request.IsLeadership,
             };
 
             await _positionRepository.AddAsync(newPosition);

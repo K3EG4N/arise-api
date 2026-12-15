@@ -21,8 +21,14 @@ namespace Arise.Application.Features.Employees.Queries.PagedEmployees
         }
 
         public async Task<Result<PagedResult<GetPagedEmployeesResponse>>> Handle(GetPagedEmployeesQuery request, CancellationToken cancellationToken)
-        {
+        {   
             Expression<Func<Employee, bool>> query = x => x.DeletedAt == null &&
+                (request.Genders == null || request.Genders.Contains(x.Gender)) &&
+                (request.DepartmentId == null || (x.Position != null && request.DepartmentId.Contains(x.Position.Area.DepartmentId))) &&
+                (request.AreaId == null || (x.Position != null && request.AreaId.Contains(x.Position.AreaId))) &&
+                (request.PositionId == null || (x.PositionId != null && request.PositionId.Contains(x.PositionId.Value))) &&
+                (request.Status == null || request.Status.Contains(x.Status.Code)) &&
+                ((request.BirthDateFrom == null || x.BirthDate >= request.BirthDateFrom) && (request.BirthDateTo == null || x.BirthDate <= request.BirthDateTo)) &&
                 (string.IsNullOrEmpty(request.Search) || x.Code.ToLower().Contains(request.Search.ToLower()) || x.Dni.ToLower().Contains(request.Search.ToLower()) ||
                 (x.FirstName + (x.MiddleName != null && x.MiddleName != "" ? " " + x.MiddleName : "") + " " +  x.PaternalLastName +
                 (x.MaternalLastName != null && x.MaternalLastName != "" ? " " + x.MaternalLastName : ""))

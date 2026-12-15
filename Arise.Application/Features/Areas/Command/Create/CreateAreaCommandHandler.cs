@@ -2,6 +2,7 @@
 using Arise.Application.Common.Results;
 using Arise.Application.Interfaces;
 using Arise.Application.Interfaces.Repository;
+using Arise.Application.Resources;
 using Arise.Domain.Entities;
 using MediatR;
 
@@ -29,14 +30,14 @@ namespace Arise.Application.Features.Areas.Command.Create
 
             if (existArea)
             {
-                return Result.Failure("Ya existe un area con la misma información.", ErrorType.Conflict);
+                return Result.Failure(string.Format(Messages.Area_AlreadyExists, request.Name), ErrorType.Conflict);
             }
 
             var existDepartment = await _departmentRepository.AnyAsync(x => x.DepartmentId == request.DepartmentId);
 
             if (!existDepartment) 
             {
-                return Result.Failure("No existe ningun departamento con la informaciön brindada", ErrorType.NotFound);
+                return Result.Failure(Messages.Department_NotFound, ErrorType.NotFound);
             }
 
             var newCode = await _areaRepository.GenerateNextCodeAsync();
@@ -53,7 +54,7 @@ namespace Arise.Application.Features.Areas.Command.Create
 
             await _unitOfWork.SaveChangesAsync(ct);
 
-            return Result.Success("Area creada correctamente.");
+            return Result.Success(Messages.Area_Created);
         }
     }
 }

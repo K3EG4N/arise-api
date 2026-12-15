@@ -1,18 +1,14 @@
 ﻿using Arise.Application.DTOs.Employee.Arise.Application.Dtos.Employee;
 using Arise.Application.Interfaces.Repository;
+using Arise.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
 
 namespace Arise.Infrastructure.Persistence.Repositories
 {
-    public class EmployeeRepository : IEmployeeRepository
+    public class EmployeeRepository : Repository<Employee>, IEmployeeRepository
     {
-        private readonly AriseDbContext _context;
-
-        public EmployeeRepository(AriseDbContext context)
-        {
-            _context = context;
-        }
+        public EmployeeRepository(AriseDbContext context) : base(context) { }
 
         public async Task<string> GenerateNextCodeAsync(CancellationToken ct = default)
         {

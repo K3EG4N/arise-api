@@ -16,4 +16,21 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Messages.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Arise.Application.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Messages</StronglyTypedClassName>
+      <StronglyTypedFileName>Resources\Messages.Designer.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <Target Name="DedupeMessagesDesigner" AfterTargets="CoreResGen" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Compile Remove="Resources\Messages.Designer.cs" />
+      <Compile Include="Resources\Messages.Designer.cs" />
+    </ItemGroup>
+  </Target>
+
 </Project>

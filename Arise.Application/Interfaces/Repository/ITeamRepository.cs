@@ -4,6 +4,6 @@ namespace Arise.Application.Interfaces.Repository
 {
     public interface ITeamRepository
     {
-        Task<TeamPagedDataDTO> GetPagedAsync(int pageNumber, int pageSize, CancellationToken cancellationToken);
+        Task<TeamPagedDataDTO> GetPagedAsync(int skip, int take, CancellationToken cancellationToken);
     }
 }

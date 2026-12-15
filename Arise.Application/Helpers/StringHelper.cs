@@ -6,5 +6,10 @@
         {
             return string.Join(" ", values.Where(v => !string.IsNullOrWhiteSpace(v)));
         }
+
+        public static string BuildFullName(string firstName, string? middleName, string paternalLastName, string? maternalLastName)
+        {
+            return JoinNonEmpty(firstName, middleName, paternalLastName, maternalLastName);
+        }
     }
 }
