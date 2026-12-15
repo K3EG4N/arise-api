@@ -1,6 +1,5 @@
 ﻿using Arise.Application.Common.Models;
 using Arise.Application.Common.Results;
-using Arise.Application.Features.Employees.Queries.PagedEmployees;
 using Arise.Application.Interfaces.Repository;
 using Arise.Domain.Entities;
 using MediatR;
