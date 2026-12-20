@@ -278,3 +278,5 @@ db/data.sql
 
 # Configuracion local de desarrollo (contiene secretos)
 src/Arise.Api/appsettings.Development.json
+
+CLAUDE.md
