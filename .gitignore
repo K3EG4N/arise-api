@@ -277,4 +277,4 @@ __pycache__/
 db/data.sql
 
 # Configuracion local de desarrollo (contiene secretos)
-Arise.Api/appsettings.Development.json
+src/Arise.Api/appsettings.Development.json
