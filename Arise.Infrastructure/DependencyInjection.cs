@@ -32,6 +32,7 @@ namespace Arise.Infrastructure
             services.AddScoped<IPositionRepository, PositionRepository>();
             services.AddScoped<ITeamRepository, TeamRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<ISettingRepository, SettingRepository>();
 
             //STORAGE
             services.AddSingleton<BlobContainerProvider>();
