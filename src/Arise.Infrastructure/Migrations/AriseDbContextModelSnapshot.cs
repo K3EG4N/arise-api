@@ -445,6 +445,73 @@ namespace Arise.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Arise.Domain.Entities.Setting", b =>
+                {
+                    b.Property<Guid>("SettingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("SettingCategoryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("SettingId");
+
+                    b.HasIndex("SettingCategoryId");
+
+                    b.ToTable("settings", "cfg");
+                });
+
+            modelBuilder.Entity("Arise.Domain.Entities.SettingCategory", b =>
+                {
+                    b.Property<Guid>("SettingCategoryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("SettingCategoryId");
+
+                    b.ToTable("settingCategories", "cfg");
+                });
+
             modelBuilder.Entity("Arise.Domain.Entities.Team", b =>
                 {
                     b.Property<Guid>("TeamId")
@@ -702,6 +769,17 @@ namespace Arise.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Area");
+                });
+
+            modelBuilder.Entity("Arise.Domain.Entities.Setting", b =>
+                {
+                    b.HasOne("Arise.Domain.Entities.SettingCategory", "SettingCategory")
+                        .WithMany()
+                        .HasForeignKey("SettingCategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SettingCategory");
                 });
 
             modelBuilder.Entity("Arise.Domain.Entities.Team", b =>
