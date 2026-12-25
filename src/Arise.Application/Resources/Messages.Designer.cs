@@ -121,6 +121,15 @@ namespace Arise.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to El archivo no fue cargado, asegurese de cargalaro.
+        /// </summary>
+        public static string File_Not_Load {
+            get {
+                return ResourceManager.GetString("File_Not_Load", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Debe enviar el código de la plantilla.
         /// </summary>
         public static string Template_Code_Not_Found {

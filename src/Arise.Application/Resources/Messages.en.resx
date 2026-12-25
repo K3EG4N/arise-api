@@ -144,4 +144,7 @@
   <data name="Template_Not_Fount_Content" xml:space="preserve">
     <value>The template is not available</value>
   </data>
+  <data name="File_Not_Load" xml:space="preserve">
+    <value>The file was not uploaded, please ensure the uploader is working.</value>
+  </data>
 </root>

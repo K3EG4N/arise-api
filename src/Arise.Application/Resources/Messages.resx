@@ -144,4 +144,7 @@
   <data name="Template_Not_Fount_Content" xml:space="preserve">
     <value>La plantilla no está disponible</value>
   </data>
+  <data name="File_Not_Load" xml:space="preserve">
+    <value>El archivo no fue cargado, asegurese de cargalaro</value>
+  </data>
 </root>
