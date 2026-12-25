@@ -4,6 +4,7 @@ using Arise.Infrastructure.FileReaders;
 using Arise.Infrastructure.Persistence;
 using Arise.Infrastructure.Persistence.Repositories;
 using Arise.Infrastructure.Persistence.UnitOfWork;
+using Arise.Infrastructure.Queue;
 using Arise.Infrastructure.Security;
 using Arise.Infrastructure.Storage;
 using Microsoft.EntityFrameworkCore;
@@ -41,6 +42,7 @@ namespace Arise.Infrastructure
 
             //SERVICES
             services.AddScoped<IExcelService, ExcelService>();
+            services.AddSingleton<IQueueService, QueueService>();
 
             return services;
         }
