@@ -1,7 +1,7 @@
 using Arise.Api.ModelBinding;
 using Arise.Api.Services;
 using Arise.Application;
-using Arise.Application.Interfaces;
+using Arise.Application.Interfaces.Services;
 using Arise.Infrastructure;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -33,7 +33,8 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins("http://localhost:5173")
               .AllowAnyMethod()
-              .AllowAnyHeader();
+              .AllowAnyHeader()
+              .WithExposedHeaders("Content-Disposition");
     });
 });
 

@@ -1,6 +1,6 @@
 using Arise.Domain.Entities;
 
-namespace Arise.Application.Interfaces
+namespace Arise.Application.Interfaces.Services
 {
     public interface ITokenGenerator
     {

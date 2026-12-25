@@ -1,4 +1,5 @@
-using Arise.Application.Interfaces;
+using Arise.Application.Interfaces.Services;
+using Azure;
 using Azure.Storage.Blobs.Models;
 using Azure.Storage.Sas;
 
@@ -60,6 +61,21 @@ namespace Arise.Infrastructure.Storage
             var expiresOn = windowStart + SasWindow + SasWindow;
 
             return blobClient.GenerateSasUri(BlobSasPermissions.Read, expiresOn).ToString();
+        }
+
+        public async Task<Stream?> DownloadASync(string path, CancellationToken ct)
+        {
+            var container = await _containerProvider.GetContainerAsync(ct);
+
+            try
+            {
+                var response = await container.GetBlobClient(path).DownloadStreamingAsync(cancellationToken: ct);
+                return response.Value.Content;
+            }
+            catch (RequestFailedException ex) when (ex.ErrorCode == BlobErrorCode.BlobNotFound)
+            {
+                return null;
+            }
         }
 
         private static string BuildBlobPath(string fileName, string folder, string? name)

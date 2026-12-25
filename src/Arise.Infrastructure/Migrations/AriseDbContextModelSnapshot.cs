@@ -203,7 +203,14 @@ namespace Arise.Infrastructure.Migrations
 
                     b.HasIndex("BirthDate");
 
+                    b.HasIndex("Code")
+                        .IsUnique();
+
                     b.HasIndex("CountryId");
+
+                    b.HasIndex("Dni")
+                        .IsUnique()
+                        .HasFilter("[DeletedAt] IS NULL");
 
                     b.HasIndex("PositionId");
 
@@ -261,6 +268,96 @@ namespace Arise.Infrastructure.Migrations
                             Color = "#FFC107",
                             Name = "Pending"
                         });
+                });
+
+            modelBuilder.Entity("Arise.Domain.Entities.ImportJob", b =>
+                {
+                    b.Property<Guid>("ImportJobId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("BlobPath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("FailedRows")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<DateTime?>("FinishedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Message")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("RequestedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("SucceededRows")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TotalRows")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("ImportJobId");
+
+                    b.HasIndex("RequestedBy");
+
+                    b.ToTable("importJobs", "job");
+                });
+
+            modelBuilder.Entity("Arise.Domain.Entities.ImportJobError", b =>
+                {
+                    b.Property<Guid>("ImportJobErrorId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ColumnName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("ImportJobId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("RowNumber")
+                        .HasColumnType("int");
+
+                    b.HasKey("ImportJobErrorId");
+
+                    b.HasIndex("ImportJobId");
+
+                    b.ToTable("importJobErrors", "job");
                 });
 
             modelBuilder.Entity("Arise.Domain.Entities.Menu", b =>
@@ -723,6 +820,28 @@ namespace Arise.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Arise.Domain.Entities.ImportJob", b =>
+                {
+                    b.HasOne("Arise.Domain.Entities.User", "RequestedByUser")
+                        .WithMany()
+                        .HasForeignKey("RequestedBy")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("RequestedByUser");
+                });
+
+            modelBuilder.Entity("Arise.Domain.Entities.ImportJobError", b =>
+                {
+                    b.HasOne("Arise.Domain.Entities.ImportJob", "ImportJob")
+                        .WithMany("Errors")
+                        .HasForeignKey("ImportJobId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ImportJob");
+                });
+
             modelBuilder.Entity("Arise.Domain.Entities.MenuItem", b =>
                 {
                     b.HasOne("Arise.Domain.Entities.Menu", "Menu")
@@ -847,6 +966,11 @@ namespace Arise.Infrastructure.Migrations
                     b.Navigation("Role");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Arise.Domain.Entities.ImportJob", b =>
+                {
+                    b.Navigation("Errors");
                 });
 #pragma warning restore 612, 618
         }

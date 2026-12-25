@@ -1,4 +1,4 @@
-﻿using Arise.Application.Interfaces;
+﻿using Arise.Application.Interfaces.Services;
 
 namespace Arise.Infrastructure.Persistence.UnitOfWork
 {

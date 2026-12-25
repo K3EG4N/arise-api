@@ -1,8 +1,9 @@
 using Arise.Application.Common.Enums;
 using Arise.Application.Common.Models;
 using Arise.Application.Common.Results;
-using Arise.Application.Interfaces;
+using Arise.Application.Helpers;
 using Arise.Application.Interfaces.Repository;
+using Arise.Application.Interfaces.Services;
 using Arise.Domain.Constants;
 using Arise.Domain.Entities;
 using MediatR;
@@ -11,6 +12,8 @@ namespace Arise.Application.Features.Employees.Commands.Create
 {
     public class CreateEmployeeCommandHandler : IRequestHandler<CreateEmployeeCommand, Result>
     {
+        private const int MaxPhotoSizeInMb = 2;
+
         private readonly IEmployeeRepository _employeeRepository;
         private readonly IRepository<Position> _positionRepository;
         private readonly IRepository<Country> _countryRepository;
@@ -56,7 +59,7 @@ namespace Arise.Application.Features.Employees.Commands.Create
         {
             if (request.Photo != null)
             {
-                var photoError = ValidatePhoto(request.Photo);
+                var photoError = FileHelper.ValidateSize(request.Photo, MaxPhotoSizeInMb);
 
                 if (photoError != null)
                 {
@@ -74,6 +77,13 @@ namespace Arise.Application.Features.Employees.Commands.Create
             if (birhthDate.AddYears(18) > DateOnly.FromDateTime(DateTime.UtcNow))
             {
                 return Result.Failure("El empleado debe ser mayor de edad.");
+            }
+
+            var existDni = await _employeeRepository.AnyAsync(e => e.Dni == request.Dni && e.DeletedAt == null);
+
+            if (existDni)
+            {
+                return Result.Failure("El dni ya se encuentra registrado.", ErrorType.Conflict);
             }
 
             var existDepartment = await _departmentRepository.AnyAsync(d => d.DepartmentId == request.DepartmentId && d.DeletedAt == null);
@@ -209,19 +219,6 @@ namespace Arise.Application.Features.Employees.Commands.Create
             }
 
             return Result.Success("Empleado registrado correctamente.");
-        }
-
-        private static string? ValidatePhoto(FileUpload photo)
-        {
-            var PhotoMaxSizeInBytes = 2 * 1024 * 1024;
-
-            if (photo.Length == 0)
-                return "La imagen está vacía.";
-
-            if (photo.Length > PhotoMaxSizeInBytes)
-                return "La imagen no debe superar los 2 MB.";
-
-            return null;
         }
 
         private Task<string> SavePhotoAsync(FileUpload photo, Guid employeeId, CancellationToken cancellationToken)
