@@ -20,6 +20,8 @@ namespace Arise.Infrastructure.Persistence.Configuration
             builder.Property(e => e.Photo).HasMaxLength(500);
 
             builder.HasIndex(e => e.BirthDate);
+            builder.HasIndex(e => e.Dni).IsUnique().HasFilter("[DeletedAt] IS NULL");
+            builder.HasIndex(e => e.Code).IsUnique();
 
             builder.HasOne(e => e.User)
                    .WithMany()

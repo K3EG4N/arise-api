@@ -79,6 +79,13 @@ namespace Arise.Application.Features.Employees.Commands.Create
                 return Result.Failure("El empleado debe ser mayor de edad.");
             }
 
+            var existDni = await _employeeRepository.AnyAsync(e => e.Dni == request.Dni && e.DeletedAt == null);
+
+            if (existDni)
+            {
+                return Result.Failure("El dni ya se encuentra registrado.", ErrorType.Conflict);
+            }
+
             var existDepartment = await _departmentRepository.AnyAsync(d => d.DepartmentId == request.DepartmentId && d.DeletedAt == null);
 
             if (!existDepartment)

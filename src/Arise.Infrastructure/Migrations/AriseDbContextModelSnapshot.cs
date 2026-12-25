@@ -203,7 +203,14 @@ namespace Arise.Infrastructure.Migrations
 
                     b.HasIndex("BirthDate");
 
+                    b.HasIndex("Code")
+                        .IsUnique();
+
                     b.HasIndex("CountryId");
+
+                    b.HasIndex("Dni")
+                        .IsUnique()
+                        .HasFilter("[DeletedAt] IS NULL");
 
                     b.HasIndex("PositionId");
 
