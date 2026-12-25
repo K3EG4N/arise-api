@@ -11,5 +11,7 @@
         {
             return JoinNonEmpty(firstName, middleName, paternalLastName, maternalLastName);
         }
+
+        public static string? NullIfEmpty(string text) => string.IsNullOrEmpty(text) ? null : text;
     }
 }
