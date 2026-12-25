@@ -138,4 +138,10 @@
   <data name="Department_Created" xml:space="preserve">
     <value>Department created successfully.</value>
   </data>
+  <data name="Template_Code_Not_Found" xml:space="preserve">
+    <value>Must send the template code.</value>
+  </data>
+  <data name="Template_Not_Fount_Content" xml:space="preserve">
+    <value>The template is not available</value>
+  </data>
 </root>
