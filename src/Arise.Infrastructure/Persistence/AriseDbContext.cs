@@ -22,6 +22,7 @@ namespace Arise.Infrastructure.Persistence
         public DbSet<TeamLeader> TeamLeaders { get; set; }
         public DbSet<SettingCategory> SettingCategories { get; set; }
         public DbSet<Setting> Settings { get; set; }
+        public DbSet<ImportJob> ImportJobs { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
