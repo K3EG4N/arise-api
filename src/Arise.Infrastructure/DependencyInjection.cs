@@ -1,4 +1,4 @@
-using Arise.Application.Interfaces;
+using Arise.Application.Interfaces.Services;
 using Arise.Application.Interfaces.Repository;
 using Arise.Infrastructure.Persistence;
 using Arise.Infrastructure.Persistence.Repositories;

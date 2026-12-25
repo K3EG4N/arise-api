@@ -1,7 +1,7 @@
 using Arise.Application.Common.Models;
 using Arise.Application.Common.Results;
-using Arise.Application.Interfaces;
 using Arise.Application.Interfaces.Repository;
+using Arise.Application.Interfaces.Services;
 using Arise.Domain.Entities;
 using MediatR;
 using System.Linq.Expressions;

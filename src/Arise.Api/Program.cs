@@ -1,7 +1,7 @@
 using Arise.Api.ModelBinding;
 using Arise.Api.Services;
 using Arise.Application;
-using Arise.Application.Interfaces;
+using Arise.Application.Interfaces.Services;
 using Arise.Infrastructure;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;

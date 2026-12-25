@@ -1,4 +1,4 @@
-using Arise.Application.Interfaces;
+using Arise.Application.Interfaces.Services;
 using Azure.Storage.Blobs.Models;
 using Azure.Storage.Sas;
 

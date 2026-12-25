@@ -1,7 +1,7 @@
 using Arise.Application.Common.Enums;
 using Arise.Application.Common.Models;
 using Arise.Application.Common.Results;
-using Arise.Application.Interfaces;
+using Arise.Application.Interfaces.Services;
 using Arise.Application.Interfaces.Repository;
 using Arise.Domain.Constants;
 using Arise.Domain.Entities;
