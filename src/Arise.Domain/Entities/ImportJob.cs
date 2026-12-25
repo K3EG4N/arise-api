@@ -16,7 +16,7 @@ namespace Arise.Domain.Entities
         public int FailedRows { get; set; }
         public string? Message { get; set; }
         public DateTime? FinishedAt { get; set; }
-        public string? Errors { get; set; }
+        public ICollection<ImportJobError> Errors { get; set; } = [];
     }
 
     public enum ImportType

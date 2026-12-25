@@ -287,9 +287,6 @@ namespace Arise.Infrastructure.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Errors")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<int>("FailedRows")
                         .HasColumnType("int");
 
@@ -332,6 +329,35 @@ namespace Arise.Infrastructure.Migrations
                     b.HasIndex("RequestedBy");
 
                     b.ToTable("importJobs", "job");
+                });
+
+            modelBuilder.Entity("Arise.Domain.Entities.ImportJobError", b =>
+                {
+                    b.Property<Guid>("ImportJobErrorId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ColumnName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("ImportJobId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("RowNumber")
+                        .HasColumnType("int");
+
+                    b.HasKey("ImportJobErrorId");
+
+                    b.HasIndex("ImportJobId");
+
+                    b.ToTable("importJobErrors", "job");
                 });
 
             modelBuilder.Entity("Arise.Domain.Entities.Menu", b =>
@@ -805,6 +831,17 @@ namespace Arise.Infrastructure.Migrations
                     b.Navigation("RequestedByUser");
                 });
 
+            modelBuilder.Entity("Arise.Domain.Entities.ImportJobError", b =>
+                {
+                    b.HasOne("Arise.Domain.Entities.ImportJob", "ImportJob")
+                        .WithMany("Errors")
+                        .HasForeignKey("ImportJobId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ImportJob");
+                });
+
             modelBuilder.Entity("Arise.Domain.Entities.MenuItem", b =>
                 {
                     b.HasOne("Arise.Domain.Entities.Menu", "Menu")
@@ -929,6 +966,11 @@ namespace Arise.Infrastructure.Migrations
                     b.Navigation("Role");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Arise.Domain.Entities.ImportJob", b =>
+                {
+                    b.Navigation("Errors");
                 });
 #pragma warning restore 612, 618
         }
