@@ -1,5 +1,6 @@
-using Arise.Application.Interfaces.Services;
 using Arise.Application.Interfaces.Repository;
+using Arise.Application.Interfaces.Services;
+using Arise.Infrastructure.FileReaders;
 using Arise.Infrastructure.Persistence;
 using Arise.Infrastructure.Persistence.Repositories;
 using Arise.Infrastructure.Persistence.UnitOfWork;
@@ -37,6 +38,9 @@ namespace Arise.Infrastructure
             //STORAGE
             services.AddSingleton<BlobContainerProvider>();
             services.AddScoped<IFileStorageService, AzureBlobStorageService>();
+
+            //SERVICES
+            services.AddScoped<IExcelService, ExcelService>();
 
             return services;
         }
