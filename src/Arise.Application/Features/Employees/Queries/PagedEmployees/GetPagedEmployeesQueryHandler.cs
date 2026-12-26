@@ -36,8 +36,8 @@ namespace Arise.Application.Features.Employees.Queries.PagedEmployees
 
             var employees = await _employeeRepository.GetAllAsync(query, 
                 orderBy: x => x.OrderBy(x => x.BirthDate),
-                skip: request.Page,
-                take: request.PageSize,
+                skip: request.Skip,
+                take: request.Take,
                 includes:
                 [
                     x => x.Position.Area.Department,
@@ -73,8 +73,8 @@ namespace Arise.Application.Features.Employees.Queries.PagedEmployees
             return Result<PagedResult<GetPagedEmployeesResponse>>.Success(PagedResult<GetPagedEmployeesResponse>.FromSkipTake(
                 items,
                 total,
-                request.Page,
-                request.PageSize
+                request.Skip,
+                request.Take
             ));
         }
     }

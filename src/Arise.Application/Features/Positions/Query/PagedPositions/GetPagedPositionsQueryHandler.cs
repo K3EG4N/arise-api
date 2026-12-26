@@ -27,8 +27,8 @@ namespace Arise.Application.Features.Positions.Query.PagedPositions
 
             var positions = await _positionRepository.GetAllAsync(
                 predicate,
-                skip: request.Page,
-                take: request.PageSize,
+                skip: request.Skip,
+                take: request.Take,
                 includes: x => x.Area,
                 orderBy: x => x.OrderBy(x => x.Code)
             );
@@ -66,8 +66,8 @@ namespace Arise.Application.Features.Positions.Query.PagedPositions
             return Result<PagedResult<GetPagedPositionsResponse>>.Success(PagedResult<GetPagedPositionsResponse>.FromSkipTake(
                 items,
                 total,
-                request.Page,
-                request.PageSize
+                request.Skip,
+                request.Take
             ));
         }
     }

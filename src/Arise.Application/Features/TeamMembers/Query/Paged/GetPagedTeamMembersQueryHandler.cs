@@ -34,8 +34,8 @@ namespace Arise.Application.Features.TeamMembers.Query.Paged
 
             var teamMembers = await _teamMemberRepository.GetAllAsync(
                 predicate,
-                skip: request.Page,
-                take: request.PageSize,
+                skip: request.Skip,
+                take: request.Take,
                 includes: tm => tm.Employee.Position
             );
 
@@ -56,8 +56,8 @@ namespace Arise.Application.Features.TeamMembers.Query.Paged
             return Result<PagedResult<GetPagedTeamMembersResponse>>.Success(PagedResult<GetPagedTeamMembersResponse>.FromSkipTake(
                 items,
                 total,
-                request.Page,
-                request.PageSize
+                request.Skip,
+                request.Take
             ));
         }
     }

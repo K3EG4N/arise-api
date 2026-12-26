@@ -41,5 +41,5 @@ The solution uses clean architecture with CQRS through MediatR. Dependencies poi
 - **Soft delete**: deletes set `DeletedAt` (and `UpdatedAt`). There is no global query filter, so every query must include `x.DeletedAt == null` explicitly.
 - **Audit timestamps**: `AriseDbContext.SaveChangesAsync` sets `CreatedAt` and `UpdatedAt` automatically for `BaseEntity`.
 - **Sequential codes**: entities with business codes (e.g. Area `A001`) generate them in their repository (`GenerateNextCodeAsync`).
-- **Pagination**: queries inherit `BaseFilter` (`Page`, `PageSize`, `Search`) and return `Result<PagedResult<T>>`. Existing handlers pass `request.Page` straight in as the **skip offset** and build the response with `PagedResult.FromSkipTake`. Keep this consistent with the frontend contract when adding paged endpoints.
+- **Pagination**: queries inherit `BaseFilter` (`Skip`, `Take`, `Search`) and return `Result<PagedResult<T>>`. `Skip` is the row offset (0 for the first page), not a page number. Handlers build the response with `PagedResult.FromSkipTake`. Keep this consistent with the frontend contract when adding paged endpoints.
 - **Auth**: JWT bearer. Tokens carry `sub` = UserId and one `role` claim per role (`RoleClaimType = "role"`). Issuer and audience are not validated.

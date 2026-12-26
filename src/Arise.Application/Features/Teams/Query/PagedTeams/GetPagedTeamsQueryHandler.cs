@@ -34,8 +34,8 @@ namespace Arise.Application.Features.Teams.Query.PagedTeams
             var teams = await _teamRepository.GetAllAsync(
                 t => t.DeletedAt == null && (request.Search == null || t.Name.Contains(request.Search)),
                 orderBy: q => q.OrderBy(t => t.Name),
-                skip: request.Page,
-                take: request.PageSize);
+                skip: request.Skip,
+                take: request.Take);
 
             var total = await _teamRepository.CountAsync(t => t.DeletedAt == null);
 
@@ -87,7 +87,7 @@ namespace Arise.Application.Features.Teams.Query.PagedTeams
                  }).ToList();
 
             return Result<PagedResult<GetPagedTeamsResponse>>.Success(
-                PagedResult<GetPagedTeamsResponse>.FromSkipTake(items, total, request.Page, request.PageSize));
+                PagedResult<GetPagedTeamsResponse>.FromSkipTake(items, total, request.Skip, request.Take));
         }
     }
 }
