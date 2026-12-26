@@ -42,8 +42,8 @@ namespace Arise.Application.Features.Users.Query.Paged
             var users = await _userRepository.GetAllAsync(
                     predicate: predicate,
                     //orderBy: q => q.OrderBy(u => u.CreatedAt),
-                    skip: request.Page,
-                    take: request.PageSize
+                    skip: request.Skip,
+                    take: request.Take
                 );
 
             var total = await _userRepository.CountAsync(predicate);
@@ -61,8 +61,8 @@ namespace Arise.Application.Features.Users.Query.Paged
             return Result<PagedResult<GetPagedUsersResponse>>.Success(PagedResult<GetPagedUsersResponse>.FromSkipTake(
                 [.. items],
                 total,
-                request.Page,
-                request.PageSize
+                request.Skip,
+                request.Take
             ));
         }
     }

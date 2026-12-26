@@ -23,8 +23,8 @@ namespace Arise.Application.Features.Departments.Query.PagedDepartments
 
             var departments = await _departmentRepository.GetAllAsync(query,
                    orderBy: x => x.OrderBy(x => x.Code),
-                   skip: request.Page,
-                   take: request.PageSize);
+                   skip: request.Skip,
+                   take: request.Take);
 
             var total = await _departmentRepository.CountAsync(query);
 
@@ -39,8 +39,8 @@ namespace Arise.Application.Features.Departments.Query.PagedDepartments
             return Result<PagedResult<GetPagedDepartmentsResponse>>.Success(PagedResult<GetPagedDepartmentsResponse>.FromSkipTake(
                 items,
                 total,
-                request.Page,
-                request.PageSize
+                request.Skip,
+                request.Take
             ));
         }
     }

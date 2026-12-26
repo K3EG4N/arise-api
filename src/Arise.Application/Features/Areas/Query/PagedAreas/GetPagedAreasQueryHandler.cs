@@ -23,8 +23,8 @@ namespace Arise.Application.Features.Areas.Query.PagedAreas
 
             var areas = await _areaRepository.GetAllAsync(query, 
                    orderBy: x => x.OrderBy(x => x.Code),
-                   skip: request.Page,
-                   take: request.PageSize,
+                   skip: request.Skip,
+                   take: request.Take,
                    includes: x => x.Department);
 
             var total = await _areaRepository.CountAsync(query);
@@ -42,8 +42,8 @@ namespace Arise.Application.Features.Areas.Query.PagedAreas
             return Result<PagedResult<GetPagedAreasResponse>>.Success(PagedResult<GetPagedAreasResponse>.FromSkipTake(
                 items,
                 total,
-                request.Page,
-                request.PageSize
+                request.Skip,
+                request.Take
             ));
         }
     }
